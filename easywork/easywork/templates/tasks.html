@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="center-card">
+    <h1>🧩 Task Manager</h1>
+
+    <p><a href="/admin">← Back to Admin</a></p>
+
+    <form method="POST">
+      <input name="title" placeholder="Task title">
+      <input name="reward" placeholder="Reward amount">
+      <button type="submit">Add Task</button>
+    </form>
+
+    <h2>Existing Tasks</h2>
+    {% for t in tasks %}
+      <p>{{t[1]}} | {{t[2]}}$</p>
+    {% endfor %}
+  </div>
+</body>
+</html>
