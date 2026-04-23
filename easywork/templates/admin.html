@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <h1>🚀 EasyEarn Admin Panel</h1>
+    <p>
+      <a href="/tasks">➕ Manage Tasks</a> |
+      <a href="/logout">Logout</a>
+    </p>
+
+    <div class="card">
+      <h2>Users</h2>
+      {% for u in users %}
+        <p>User: {{u[0]}} | Balance: {{u[1]}}</p>
+      {% endfor %}
+    </div>
+
+    <div class="card">
+      <h2>Tasks</h2>
+      {% for t in tasks %}
+        <p>ID: {{t[0]}} | {{t[1]}} | ${{t[2]}}</p>
+      {% endfor %}
+    </div>
+
+    <div class="card">
+      <h2>Withdraw Requests</h2>
+      {% for w in withdraws %}
+        <p>
+          #{{w[0]}} | User: {{w[1]}} | Amount: ${{w[2]}} | Status: {{w[3]}}
+          {% if w[3] == 'pending' %}
+            <a href="/approve/{{w[0]}}">Approve</a>
+            <a href="/reject/{{w[0]}}">Reject</a>
+          {% endif %}
+        </p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
